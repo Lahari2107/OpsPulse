@@ -10,5 +10,7 @@ router
   .get(controller.getIncident)
   .put(controller.updateIncident)
   .delete(controller.deleteIncident);
-  
+
+router.patch('/:id/status', controller.changeStatus);
+
 module.exports = router;

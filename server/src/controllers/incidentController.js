@@ -3,7 +3,7 @@ const Incident = require('../models/Incident');
 const asyncHandler = require('../utils/asyncHandler');
 const HttpError = require('../utils/httpError');
 const { STATUSES, SEVERITIES } = require('../utils/constants');
-
+const { canTransition } = require('../utils/transitions');
 // POST /api/incidents
 const createIncident = asyncHandler(async (req, res) => {
   // Pick fields explicitly. Never pass req.body straight in, or a client
@@ -84,10 +84,44 @@ const deleteIncident = asyncHandler(async (req, res) => {
   res.status(204).send();
 });
 
+// PATCH /api/incidents/:id/status
+// body: { status, note }
+const changeStatus = asyncHandler(async (req, res) => {
+  const { status, note } = req.body;
+
+  if (!STATUSES.includes(status)) {
+    throw new HttpError(400, 'status must be one of ' + STATUSES.join(', '));
+  }
+
+  const incident = await findOr404(req.params.id);
+
+  if (!canTransition(incident.status, status)) {
+    throw new HttpError(
+      409,
+      `Cannot move incident from ${incident.status} to ${status}`
+    );
+  }
+
+  incident.timeline.push({
+    from: incident.status,
+    to: status,
+    note: note || '',
+  });
+
+  incident.status = status;
+
+  if (status === 'resolved') incident.resolvedAt = new Date();
+  if (status === 'investigating') incident.resolvedAt = undefined;
+
+  await incident.save();
+  res.json(incident);
+});
+
 module.exports = {
   createIncident,
   listIncidents,
   getIncident,
   updateIncident,
   deleteIncident,
+  changeStatus,
 };
