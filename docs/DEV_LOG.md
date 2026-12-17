@@ -60,3 +60,11 @@
 - Configured the Vite development proxy to forward API requests to Express.
 - Cleaned up the default Vite template and created the initial OpsPulse component.
 - Verified that the frontend runs successfully at localhost:5173.
+
+### Cycle 9 — Incident list and filters
+
+- Created a centralized Axios API layer for communicating with the backend.
+- Implemented reusable React components for incident listing and status/severity filtering.
+- Connected the frontend to the existing MongoDB incident records through the Express API.
+- Verified incident retrieval and status filtering in the browser.
+        
