@@ -1,8 +1,9 @@
 
 import { useCallback, useEffect, useState } from 'react';
-import { getIncidents, getErrorMessage } from './api/incidents';
+import { getIncidents, createIncident, getErrorMessage } from './api/incidents';
 import IncidentFilters from './components/IncidentFilters';
 import IncidentList from './components/IncidentList';
+import IncidentForm from './components/IncidentForm';
 import './index.css';
 
 export default function App() {
@@ -17,7 +18,6 @@ export default function App() {
       setLoading(true);
       setError('');
 
-      // Drop empty filters so we don't send ?status=
       const params = Object.fromEntries(
         Object.entries(filters).filter(([, v]) => v)
       );
@@ -34,9 +34,20 @@ export default function App() {
     loadData();
   }, [loadData]);
 
+  const handleCreate = async (values) => {
+    await createIncident(values);
+    await loadData();
+  };
+
   return (
     <div className='app'>
       <h1>OpsPulse</h1>
+
+      <h2>Report an incident</h2>
+      <IncidentForm
+        submitLabel='Report incident'
+        onSubmit={handleCreate}
+      />
 
       {error && <p className='error'>{error}</p>}
 
