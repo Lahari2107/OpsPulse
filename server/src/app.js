@@ -1,3 +1,4 @@
+const incidentRoutes = require('./routes/incidentRoutes');
 const express = require('express');
 const cors = require('cors');
 const notFound = require('./middleware/notFound');
@@ -12,7 +13,7 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok' });
 });
 
-// Incident routes will be mounted here in Cycle 3
+app.use('/api/incidents', incidentRoutes);
 
 app.use(notFound);     // must come after all routes
 app.use(errorHandler); // must be last
