@@ -52,3 +52,11 @@
 - Tested incident creation, validation, retrieval, status transitions, and dashboard statistics.
 - Used a separate MongoDB test database to prevent tests from modifying development data.
 - Successfully executed all 15 automated tests across 2 test suites.
+
+### Cycle 8 — React client setup
+
+- Created the React frontend using Vite.
+- Installed Axios for making HTTP requests to the backend.
+- Configured the Vite development proxy to forward API requests to Express.
+- Cleaned up the default Vite template and created the initial OpsPulse component.
+- Verified that the frontend runs successfully at localhost:5173.
