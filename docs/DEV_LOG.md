@@ -44,3 +44,11 @@
 - Used MongoDB aggregation to calculate incident counts by status and severity.
 - Calculated average resolution time using aggregation operators.
 - Tested the statistics endpoint and verified the results against existing incident records.
+
+### Cycle 7 — Automated testing
+
+- Added unit tests to verify allowed and rejected incident status transitions.
+- Added API integration tests using Jest and Supertest.
+- Tested incident creation, validation, retrieval, status transitions, and dashboard statistics.
+- Used a separate MongoDB test database to prevent tests from modifying development data.
+- Successfully executed all 15 automated tests across 2 test suites.
