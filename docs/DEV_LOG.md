@@ -22,3 +22,10 @@
 - Implemented the POST endpoint to create incidents with server-controlled initial status and timeline.
 - Implemented the GET endpoint to retrieve incidents with optional status and severity filters.
 - Tested successful creation, validation errors, filter combinations, and MongoDB persistence using Thunder Client.
+
+### Cycle 4 — Get, update and delete incident APIs
+
+- Implemented GET by ID, PUT update, and DELETE endpoints for individual incidents.
+- Added a reusable helper to retrieve incidents or return a 404 error.
+- Restricted updates to editable fields and prevented editing closed incidents.
+- Tested successful retrieval, invalid IDs, updates, validation errors, and deletion using Thunder Client.
