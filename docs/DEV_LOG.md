@@ -37,3 +37,10 @@
 - Added timeline entries to record every status change, including notes and timestamps.
 - Implemented resolution timestamp handling when resolving and reopening incidents.
 - Tested valid and invalid transitions, closed-incident restrictions, and invalid status values using Thunder Client.
+
+### Cycle 6 — Dashboard statistics API
+
+- Implemented the GET endpoint to retrieve dashboard statistics.
+- Used MongoDB aggregation to calculate incident counts by status and severity.
+- Calculated average resolution time using aggregation operators.
+- Tested the statistics endpoint and verified the results against existing incident records.
