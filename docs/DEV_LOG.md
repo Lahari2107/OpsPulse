@@ -9,3 +9,10 @@
 - Configured MongoDB connection using Mongoose and environment variables.
 - Implemented centralized 404 and error-handling middleware.
 - Verified MongoDB connection, `/api/health`, and 404 handling locally.
+
+### Cycle 2 — Incident model and transition rules
+
+- Defined allowed incident severities, statuses, and lifecycle transitions.
+- Created a reusable function to validate status transitions.
+- Implemented the Mongoose Incident schema with validation rules, an embedded timeline, timestamps, and database indexes.
+- Verified that the backend starts successfully.
