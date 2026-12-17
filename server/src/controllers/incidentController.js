@@ -5,6 +5,54 @@ const HttpError = require('../utils/httpError');
 const { STATUSES, SEVERITIES } = require('../utils/constants');
 const { canTransition } = require('../utils/transitions');
 // POST /api/incidents
+// Turn [{_id:'open',count:2}] into
+// {open:2, investigating:0, resolved:0, closed:0}
+
+const toCounts = (rows, keys) =>
+  keys.reduce((acc, key) => {
+    const row = rows.find((r) => r._id === key);
+    acc[key] = row ? row.count : 0;
+    return acc;
+  }, {});
+
+  // GET /api/incidents/stats
+const getStats = asyncHandler(async (req, res) => {
+  const [statusRows, severityRows, resolutionRows] = await Promise.all([
+    Incident.aggregate([
+      { $group: { _id: '$status', count: { $sum: 1 } } },
+    ]),
+
+    Incident.aggregate([
+      { $group: { _id: '$severity', count: { $sum: 1 } } },
+    ]),
+
+    Incident.aggregate([
+      { $match: { resolvedAt: { $ne: null } } },
+      {
+        $group: {
+          _id: null,
+          avgMs: {
+            $avg: {
+              $subtract: ['$resolvedAt', '$createdAt'],
+            },
+          },
+        },
+      },
+    ]),
+  ]);
+
+  const byStatus = toCounts(statusRows, STATUSES);
+  const bySeverity = toCounts(severityRows, SEVERITIES);
+
+  const total = Object.values(byStatus).reduce((sum, n) => sum + n, 0);
+
+  const avgResolutionMinutes = resolutionRows.length
+    ? Math.round(resolutionRows[0].avgMs / 60000)
+    : null;
+
+  res.json({ total, byStatus, bySeverity, avgResolutionMinutes });
+});
+
 const createIncident = asyncHandler(async (req, res) => {
   // Pick fields explicitly. Never pass req.body straight in, or a client
   // could set status: 'closed' or write its own timeline.
@@ -124,4 +172,5 @@ module.exports = {
   updateIncident,
   deleteIncident,
   changeStatus,
+  getStats,
 };

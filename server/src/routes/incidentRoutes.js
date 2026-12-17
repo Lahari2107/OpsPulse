@@ -5,6 +5,9 @@ const router = express.Router();
 
 router.route('/').get(controller.listIncidents).post(controller.createIncident);
 
+// Dashboard statistics
+router.get('/stats', controller.getStats);
+
 router
   .route('/:id')
   .get(controller.getIncident)
