@@ -29,3 +29,11 @@
 - Added a reusable helper to retrieve incidents or return a 404 error.
 - Restricted updates to editable fields and prevented editing closed incidents.
 - Tested successful retrieval, invalid IDs, updates, validation errors, and deletion using Thunder Client.
+
+### Cycle 5 — Status transitions and incident timeline
+
+- Implemented the PATCH endpoint to change incident statuses.
+- Enforced allowed lifecycle transitions using the transition validation utility.
+- Added timeline entries to record every status change, including notes and timestamps.
+- Implemented resolution timestamp handling when resolving and reopening incidents.
+- Tested valid and invalid transitions, closed-incident restrictions, and invalid status values using Thunder Client.
