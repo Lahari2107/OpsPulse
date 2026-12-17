@@ -68,3 +68,9 @@
 - Connected the frontend to the existing MongoDB incident records through the Express API.
 - Verified incident retrieval and status filtering in the browser.
         
+### Cycle 10 — Incident creation form
+
+- Created a reusable React form for reporting and editing incidents.
+- Connected the form to the backend API to save new incidents.
+- Implemented loading feedback and server-side validation error display.
+- Tested successful incident creation and invalid title validation.
