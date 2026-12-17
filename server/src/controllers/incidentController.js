@@ -47,4 +47,47 @@ const listIncidents = asyncHandler(async (req, res) => {
   res.json(incidents);
 });
 
-module.exports = { createIncident, listIncidents };
+// Shared helper: fetch by id or throw 404.
+// A malformed id throws a CastError, which errorHandler turns into a 400.
+const findOr404 = async (id) => {
+  const incident = await Incident.findById(id);
+  if (!incident) throw new HttpError(404, 'Incident not found');
+  return incident;
+};
+
+// GET /api/incidents/:id
+const getIncident = asyncHandler(async (req, res) => {
+  res.json(await findOr404(req.params.id));
+});
+
+// PUT /api/incidents/:id  (status is changed only via the status endpoint)
+const updateIncident = asyncHandler(async (req, res) => {
+  const incident = await findOr404(req.params.id);
+
+  if (incident.status === 'closed') {
+    throw new HttpError(409, 'Closed incidents cannot be edited');
+  }
+
+  const editable = ['title', 'description', 'service', 'severity', 'reporter'];
+  editable.forEach((field) => {
+    if (req.body[field] !== undefined) incident[field] = req.body[field];
+  });
+
+  await incident.save(); // save() runs the schema validators
+  res.json(incident);
+});
+
+// DELETE /api/incidents/:id
+const deleteIncident = asyncHandler(async (req, res) => {
+  const incident = await findOr404(req.params.id);
+  await incident.deleteOne();
+  res.status(204).send();
+});
+
+module.exports = {
+  createIncident,
+  listIncidents,
+  getIncident,
+  updateIncident,
+  deleteIncident,
+};
