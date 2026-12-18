@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { TRANSITIONS } from '../constants';
 import { changeStatus, deleteIncident, updateIncident, getErrorMessage } from '../api/incidents';
 import IncidentForm from './IncidentForm';
-
+import { isOverdue } from '../constants';
 export default function IncidentDetail({ incident, onUpdated, onDeleted, onClose }) {
   const [note, setNote] = useState('');
   const [editing, setEditing] = useState(false);
@@ -48,7 +48,11 @@ export default function IncidentDetail({ incident, onUpdated, onDeleted, onClose
       <div className='card-top'>
         <span className={`badge sev-${incident.severity}`}>{incident.severity}</span>
         <span className={`badge status-${incident.status}`}>{incident.status}</span>
-      </div>
+
+            {isOverdue(incident) && (
+                <span className='badge overdue'>Overdue</span>
+            )}
+        </div>
       {error && <p className='error'>{error}</p>}
 
       {editing ? (

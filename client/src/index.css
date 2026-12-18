@@ -263,3 +263,7 @@ button:active:not(:disabled) {
     transition: none !important;
   }
 }
+.badge.overdue {
+  background: #dc2626;
+  color: #fff;
+}
