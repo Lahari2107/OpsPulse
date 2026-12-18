@@ -71,8 +71,11 @@ const createIncident = asyncHandler(async (req, res) => {
 });
 
 // GET /api/incidents?status=open&severity=SEV1
-const listIncidents = asyncHandler(async (req, res) => {
-  const { status, severity } = req.query;
+
+// GET /api/incidents?status=open&severity=SEV1&search=payment
+
+const buildFilter = (query) => {
+  const { status, severity, search } = query;
   const filter = {};
 
   // Validate status
@@ -91,9 +94,37 @@ const listIncidents = asyncHandler(async (req, res) => {
     filter.severity = severity;
   }
 
+  // Validate and apply search
+  if (search !== undefined && search !== '') {
+    if (typeof search !== 'string') {
+      throw new HttpError(400, 'search must be a string');
+    }
+
+    if (search.length > 100) {
+      throw new HttpError(400, 'search must not exceed 100 characters');
+    }
+
+    const escapedSearch = search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+    filter.$or = [
+      { title: { $regex: escapedSearch, $options: 'i' } },
+      { service: { $regex: escapedSearch, $options: 'i' } },
+    ];
+  }
+
+  return filter;
+};
+
+// GET /api/incidents?status=open&severity=SEV1&search=payment
+const listIncidents = asyncHandler(async (req, res) => {
+  const filter = buildFilter(req.query);
+
   const incidents = await Incident.find(filter).sort({ createdAt: -1 });
+
   res.json(incidents);
 });
+
+
 
 // Shared helper: fetch by id or throw 404.
 // A malformed id throws a CastError, which errorHandler turns into a 400.
