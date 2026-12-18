@@ -4,6 +4,7 @@ import { getIncidents, createIncident, getErrorMessage } from './api/incidents';
 import IncidentFilters from './components/IncidentFilters';
 import IncidentList from './components/IncidentList';
 import IncidentForm from './components/IncidentForm';
+import IncidentDetail from './components/IncidentDetail';
 import './index.css';
 
 export default function App() {
@@ -38,6 +39,16 @@ export default function App() {
     await createIncident(values);
     await loadData();
   };
+  
+  const handleUpdated = (updated) => {
+    setSelected(updated);
+    loadData();
+  };
+
+  const handleDeleted = () => {
+    setSelected(null);
+    loadData();
+  };
 
   return (
     <div className='app'>
@@ -60,6 +71,16 @@ export default function App() {
           incidents={incidents}
           selectedId={selected && selected._id}
           onSelect={setSelected}
+        />
+      )}
+
+      {selected && (
+        <IncidentDetail
+          key={selected._id}
+          incident={selected}
+          onUpdated={handleUpdated}
+          onDeleted={handleDeleted}
+          onClose={() => setSelected(null)}
         />
       )}
     </div>
