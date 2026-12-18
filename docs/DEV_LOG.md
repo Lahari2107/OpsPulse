@@ -124,3 +124,13 @@
 - Verified search functionality and debouncing through manual browser testing.
 - Extracted `buildFilter(query)` to separate query validation and filter construction from incident retrieval.
 - Verified all 18 backend tests passed after implementation and refactoring.
+
+
+### Cycle 18 — Security hardening
+
+- Added Helmet middleware to set security-related HTTP response headers.
+- Added API rate limiting using express-rate-limit (500 requests per client per 15-minute window).
+- Applied rate limiting to `/api` routes.
+- Added automated tests verifying Helmet security headers.
+- Manually verified that rate limiting returns 429 after exceeding the configured request limit.
+- Verified the complete backend test suite passed (19 tests).
