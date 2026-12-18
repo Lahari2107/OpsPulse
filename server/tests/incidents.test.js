@@ -145,3 +145,69 @@ describe('GET /api/incidents/stats', () => {
     expect(res.body.avgResolutionMinutes).toBeNull();
   });
 });
+
+describe('GET /api/incidents search', () => {
+  test('searches titles and services without case sensitivity', async () => {
+    await create({
+      ...valid,
+      title: 'Nightly backup job failed',
+      service: 'infrastructure',
+    });
+
+    await create({
+      ...valid,
+      title: 'Payment gateway error',
+      service: 'billing-api',
+    });
+
+    const titleRes = await request(app)
+      .get('/api/incidents')
+      .query({ search: 'BACKUP' });
+
+    const serviceRes = await request(app)
+      .get('/api/incidents')
+      .query({ search: 'BILLING-API' });
+
+    expect(titleRes.status).toBe(200);
+    expect(titleRes.body).toHaveLength(1);
+    expect(titleRes.body[0].title).toBe('Nightly backup job failed');
+
+    expect(serviceRes.status).toBe(200);
+    expect(serviceRes.body).toHaveLength(1);
+    expect(serviceRes.body[0].service).toBe('billing-api');
+  });
+
+  test('treats special regex characters as literal search text', async () => {
+    await create();
+
+    const res = await request(app)
+      .get('/api/incidents')
+      .query({ search: '(' });
+
+    expect(res.status).toBe(200);
+    expect(res.body).toHaveLength(0);
+  });
+
+  test('combines search with the status filter', async () => {
+    const openIncident = await create({
+      ...valid,
+      title: 'Payment service failure',
+    });
+
+    const investigatingIncident = await create({
+      ...valid,
+      title: 'Payment gateway delay',
+    });
+
+    await setStatus(investigatingIncident.body._id, 'investigating');
+
+    const res = await request(app)
+      .get('/api/incidents')
+      .query({ search: 'payment', status: 'open' });
+
+    expect(res.status).toBe(200);
+    expect(res.body).toHaveLength(1);
+    expect(res.body[0]._id).toBe(openIncident.body._id);
+  });
+});
+
