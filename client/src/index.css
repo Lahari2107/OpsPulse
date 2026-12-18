@@ -184,3 +184,82 @@ button.danger {
     grid-template-columns: 1fr;
   }
 }
+
+/* Entrance animations */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Incident cards */
+.card {
+  animation: fade-up 0.3s ease backwards;
+  transition: transform 0.15s ease, box-shadow 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Detail panel and error messages */
+.detail {
+  animation: slide-in 0.25s ease;
+}
+
+.error {
+  animation: fade-up 0.2s ease;
+}
+
+/* Buttons */
+button {
+  transition: background-color 0.15s ease, transform 0.1s ease,
+    opacity 0.15s ease;
+}
+
+button:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Dashboard statistics and badges */
+.badge {
+  transition: background-color 0.3s ease;
+}
+
+.stat {
+  transition: transform 0.15s ease;
+}
+
+.stat:hover {
+  transform: translateY(-2px);
+}
+
+/* Accessibility: respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

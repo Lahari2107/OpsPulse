@@ -6,9 +6,10 @@ export default function IncidentList({ incidents, selectedId, onSelect }) {
 
   return (
     <ul className='incident-list'>
-      {incidents.map((i) => (
+      {incidents.map((i, idx) => (
         <li
           key={i._id}
+          style={{ animationDelay: `${Math.min(idx, 10) * 40}ms` }}
           className={`card ${selectedId === i._id ? 'selected' : ''}`}
           onClick={() => onSelect(i)}
         >

@@ -82,7 +82,7 @@ export default function App() {
 
       <IncidentFilters filters={filters} onChange={setFilters} />
 
-      {loading ? (
+      {loading && incidents.length === 0 ? (
         <p>Loading...</p>
       ) : (
         <IncidentList
@@ -90,7 +90,7 @@ export default function App() {
           selectedId={selected && selected._id}
           onSelect={setSelected}
         />
-      )}
+        )}
 
       {selected && (
         <IncidentDetail
