@@ -104,3 +104,12 @@
 - Added hover and click transitions for cards, buttons, statistics, and badges.
 - Added reduced-motion support for accessibility.
 - Tested animations, status updates, filtering, and reduced-motion behavior.
+
+### Cycle 16 — Overdue SLA badge
+
+- Defined assumed resolution SLA limits for each incident severity: SEV1 (1 hour), SEV2 (4 hours), SEV3 (24 hours), and SEV4 (72 hours).
+- Implemented frontend logic to identify overdue incidents based on their creation time and current status.
+- Added red Overdue badges to the incident list and detail panel.
+- Added safeguards for missing incidents, invalid dates, future dates, invalid statuses, and unknown severity values.
+- Verified overdue badge visibility using seeded incidents.
+- Confirmed that resolved incidents do not display the overdue badge and that resolving an overdue incident removes its badge.
