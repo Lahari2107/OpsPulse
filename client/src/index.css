@@ -267,3 +267,7 @@ button:active:not(:disabled) {
   background: #dc2626;
   color: #fff;
 }
+.filters input {
+  flex: 1;
+  min-width: 160px;
+}

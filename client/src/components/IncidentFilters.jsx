@@ -7,6 +7,13 @@ export default function IncidentFilters({ filters, onChange }) {
 
   return (
     <div className='filters'>
+      <input
+        name='search'
+        placeholder='Search title or service'
+        value={filters.search}
+        onChange={handleChange}
+      />
+
       <select name='status' value={filters.status} onChange={handleChange}>
         <option value=''>All statuses</option>
         {STATUSES.map((s) => (

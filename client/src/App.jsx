@@ -13,15 +13,23 @@ import IncidentForm from './components/IncidentForm';
 import IncidentDetail from './components/IncidentDetail';
 import StatsBar from './components/StatsBar';
 
+import useDebounce from './hooks/useDebounce';
+
 import './index.css';
 
 export default function App() {
   const [incidents, setIncidents] = useState([]);
   const [stats, setStats] = useState(null);
-  const [filters, setFilters] = useState({ status: '', severity: '' });
+  const [filters, setFilters] = useState({
+    status: '',
+    severity: '',
+    search: '',
+  });
   const [selected, setSelected] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+
+  const debouncedFilters = useDebounce(filters, 300);
 
   const loadData = useCallback(async () => {
     try {
@@ -29,7 +37,7 @@ export default function App() {
       setError('');
 
       const params = Object.fromEntries(
-        Object.entries(filters).filter(([, v]) => v)
+        Object.entries(debouncedFilters).filter(([, v]) => v)
       );
 
       const [list, statsData] = await Promise.all([
@@ -44,7 +52,7 @@ export default function App() {
     } finally {
       setLoading(false);
     }
-  }, [filters]);
+  }, [debouncedFilters]);
 
   useEffect(() => {
     loadData();
@@ -90,7 +98,7 @@ export default function App() {
           selectedId={selected && selected._id}
           onSelect={setSelected}
         />
-        )}
+      )}
 
       {selected && (
         <IncidentDetail
