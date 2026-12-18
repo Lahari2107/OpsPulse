@@ -74,3 +74,10 @@
 - Connected the form to the backend API to save new incidents.
 - Implemented loading feedback and server-side validation error display.
 - Tested successful incident creation and invalid title validation.
+
+### Cycle 11 — Incident detail panel
+
+- Added an incident detail panel with status transition actions and timeline history.
+- Connected edit and delete actions to the existing incident APIs.
+- Displayed only valid next-status actions and made closed incidents read-only.
+- Tested status transitions, editing, validation errors, and deletion through the UI.
