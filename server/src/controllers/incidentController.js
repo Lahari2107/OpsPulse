@@ -73,8 +73,9 @@ const createIncident = asyncHandler(async (req, res) => {
 // GET /api/incidents?status=open&severity=SEV1
 
 // GET /api/incidents?status=open&severity=SEV1&search=payment
-const listIncidents = asyncHandler(async (req, res) => {
-  const { status, severity, search } = req.query;
+
+const buildFilter = (query) => {
+  const { status, severity, search } = query;
   const filter = {};
 
   // Validate status
@@ -103,7 +104,6 @@ const listIncidents = asyncHandler(async (req, res) => {
       throw new HttpError(400, 'search must not exceed 100 characters');
     }
 
-    // Escape special regex characters supplied by the user
     const escapedSearch = search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
     filter.$or = [
@@ -112,9 +112,18 @@ const listIncidents = asyncHandler(async (req, res) => {
     ];
   }
 
+  return filter;
+};
+
+// GET /api/incidents?status=open&severity=SEV1&search=payment
+const listIncidents = asyncHandler(async (req, res) => {
+  const filter = buildFilter(req.query);
+
   const incidents = await Incident.find(filter).sort({ createdAt: -1 });
+
   res.json(incidents);
 });
+
 
 
 // Shared helper: fetch by id or throw 404.
