@@ -81,3 +81,10 @@
 - Connected edit and delete actions to the existing incident APIs.
 - Displayed only valid next-status actions and made closed incidents read-only.
 - Tested status transitions, editing, validation errors, and deletion through the UI.
+
+### Cycle 12 — Dashboard and styling
+
+- Added a dashboard statistics bar showing total incidents, status counts, severity counts, and average resolution time.
+- Connected dashboard statistics to the backend and refreshed them alongside the incident list.
+- Styled the application with a responsive two-column layout, cards, badges, forms, and timeline.
+- Verified that dashboard counts update after creating and changing an incident's status.
