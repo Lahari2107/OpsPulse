@@ -89,6 +89,11 @@
 - Styled the application with a responsive two-column layout, cards, badges, forms, and timeline.
 - Verified that dashboard counts update after creating and changing an incident's status.
 
+### Cycle 13 — Superseded
+
+- The original Cycle 13 was replaced by Part 2 of the build guide, which introduced a revised final 12-hour implementation and submission workflow.
+- Continued with Cycles 14–19 under the revised plan.
+
 ### Cycle 14 — Seed data
 
 - Added a seed script to populate MongoDB with nine realistic sample incidents.
@@ -134,3 +139,13 @@
 - Added automated tests verifying Helmet security headers.
 - Manually verified that rate limiting returns 429 after exceeding the configured request limit.
 - Verified the complete backend test suite passed (19 tests).
+
+### Cycle 19 — Final polish and submission
+
+- Completed a final application bug sweep covering incident creation, validation, deletion, search, filtering, status transitions and responsive layout.
+- Verified database seeding produces nine sample incidents consistently.
+- Ran the complete backend test suite successfully: 3 suites and 20 tests passed.
+- Expanded the README with project overview, features, technology stack, architecture, API reference, setup instructions, testing and known limitations.
+- Added seven application screenshots covering the dashboard, incident list, search, validation, incident details, backend tests and API health check.
+- Reviewed the README Markdown preview and verified screenshot references.
+- Confirmed the real server environment file is ignored by Git.
