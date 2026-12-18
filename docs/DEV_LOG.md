@@ -88,3 +88,10 @@
 - Connected dashboard statistics to the backend and refreshed them alongside the incident list.
 - Styled the application with a responsive two-column layout, cards, badges, forms, and timeline.
 - Verified that dashboard counts update after creating and changing an incident's status.
+
+### Cycle 14 — Seed data
+
+- Added a seed script to populate MongoDB with nine realistic sample incidents.
+- Generated incident timelines, creation timestamps, and resolution timestamps from status history.
+- Included incidents across all four severity levels and different lifecycle states, including a reopened incident.
+- Verified the seeded data through the dashboard statistics.
