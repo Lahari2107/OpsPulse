@@ -113,3 +113,14 @@
 - Added safeguards for missing incidents, invalid dates, future dates, invalid statuses, and unknown severity values.
 - Verified overdue badge visibility using seeded incidents.
 - Confirmed that resolved incidents do not display the overdue badge and that resolving an overdue incident removes its badge.
+
+### Cycle 17 — Incident search
+
+- Added backend search by incident title and service using case-insensitive substring matching.
+- Escaped special regex characters and validated search input, including type and maximum length.
+- Added automated tests for case-insensitive search, special characters, and combining search with status filters.
+- Created a reusable `useDebounce` React hook with a 300ms delay to prevent unnecessary API requests while typing.
+- Added a search input to the incident filters.
+- Verified search functionality and debouncing through manual browser testing.
+- Extracted `buildFilter(query)` to separate query validation and filter construction from incident retrieval.
+- Verified all 18 backend tests passed after implementation and refactoring.
