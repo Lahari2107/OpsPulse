@@ -1,4 +1,4 @@
-
+import { isOverdue } from '../constants';
 export default function IncidentList({ incidents, selectedId, onSelect }) {
   if (incidents.length === 0) {
     return <p className='empty'>No incidents found.</p>;
@@ -20,6 +20,9 @@ export default function IncidentList({ incidents, selectedId, onSelect }) {
             <span className={`badge status-${i.status}`}>
               {i.status}
             </span>
+            {isOverdue(i) && (
+                <span className='badge overdue'>Overdue</span>
+            )}
           </div>
 
           <strong>{i.title}</strong>
