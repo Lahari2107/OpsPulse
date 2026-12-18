@@ -95,3 +95,12 @@
 - Generated incident timelines, creation timestamps, and resolution timestamps from status history.
 - Included incidents across all four severity levels and different lifecycle states, including a reopened incident.
 - Verified the seeded data through the dashboard statistics.
+
+### Cycle 15 — Animations and transitions
+
+- Kept the incident list mounted during data refreshes to prevent unnecessary flickering and repeated entrance animations.
+- Added staggered fade-up animations to incident cards.
+- Added a slide-in animation to the incident detail panel.
+- Added hover and click transitions for cards, buttons, statistics, and badges.
+- Added reduced-motion support for accessibility.
+- Tested animations, status updates, filtering, and reduced-motion behavior.
